@@ -1,0 +1,50 @@
+#include <stdio.h>
+
+int main() {
+    float weight, height, bmi;
+    int weight_result, height_result;
+    weight_result = scanf("%f", &weight);
+    height_result = scanf("%f", &height);
+
+    if (weight_result != 1) {
+    printf("Invalid input type!\n");
+    return 0; // Exit the program if the input is bad
+}
+if (height_result != 1) {
+    printf("Invalid input type!\n");
+    return 0; // Exit the program if the input is bad
+}
+
+    // Validate input
+    if (weight < 30 || weight >300){
+        printf("Weight out of range!");
+        return 0;
+    }
+    if (height < 1.0 || height >2.5){
+        printf("Height out of range!");
+        return 0;
+    }
+
+    // Calculate BMI
+    bmi = weight / (height*height);
+
+    printf("BMI: %.1f\n", bmi);
+    // Determine weight category
+
+    if (bmi < 18.5){
+        printf("Category: Underweight");
+    }
+    if (bmi >= 18.5 && bmi < 25){
+        printf("Category: Normal weight");
+    }
+    if (bmi >= 25 && bmi <30){
+        printf("Category: Overweight");
+    }
+    if (bmi >= 30.0){
+        printf("Category: Obese");
+    }
+    
+    // Print results
+    
+    return 0;
+}
